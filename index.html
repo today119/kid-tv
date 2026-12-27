@@ -268,7 +268,7 @@ main{padding-bottom:calc(60px + var(--sab))}
 <div class="toast" id="toast"></div>
 
 <script>
-const APPVER='20261106y';
+const APPVER='20261227a';
 const DB='https://matchmaker-28187-default-rtdb.asia-southeast1.firebasedatabase.app/';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -292,7 +292,7 @@ async function loadAll(){
   await Promise.all(Object.entries(S.D.ch).map(async([cid,c])=>{
     const ck='kid_tv_vid_'+cid;let x=null;try{x=JSON.parse(localStorage.getItem(ck)||'null')}catch(e){}
     if(!x||x.at!==c.up){try{x=await get('vid/'+cid);try{localStorage.setItem(ck,JSON.stringify(x))}catch(e){}}catch(e){}}
-    S.V[cid]=x||{v:[],s:[]};try{S.T[cid]=await get('tp/'+cid)||null;localStorage.setItem('kid_tv_tp_'+cid,JSON.stringify(S.T[cid]))}catch(e){}}));
+    x=x||{};x.v=x.v||[];x.s=x.s||[];x.p=x.p||[];S.V[cid]=x;try{S.T[cid]=await get('tp/'+cid)||null;localStorage.setItem('kid_tv_tp_'+cid,JSON.stringify(S.T[cid]))}catch(e){}}));
   for(const k of Object.keys(S.V))if(!S.D.ch[k])delete S.V[k];
   L.cache={cfg:S.D.cfg,ch:S.D.ch,hide:S.D.hide};saveL()}
 
@@ -612,7 +612,7 @@ async function setup(){document.body.insertAdjacentHTML('beforeend',`<div class=
     S.D.cfg={at:now(),prof:{p1:{n:'첫째',lim:60,c:'#ff7aa2',o:1},p2:{n:'둘째',lim:60,c:'#4dabf7',o:2}}};await put('cfg',S.D.cfg);ask('hello');$('#setup').remove();pinGate(openAdmin)}}
 async function init(){const h=new URLSearchParams(location.hash.slice(1));const f=h.get('f');if(f&&/^[a-z0-9]{10,16}$/.test(f)){if(L.fam!==f){L={fam:f};saveL()}}
   S.fam=L.fam||'';if(!S.fam)return setup();if(!f)history.replaceState(null,'',location.pathname+'#f='+S.fam);
-  if(L.cache){S.D.cfg=L.cache.cfg||{};S.D.ch=L.cache.ch||{};S.D.hide=L.cache.hide||{};for(const cid of Object.keys(S.D.ch)){try{S.V[cid]=JSON.parse(localStorage.getItem('kid_tv_vid_'+cid)||'null')||{v:[],s:[]};S.T[cid]=JSON.parse(localStorage.getItem('kid_tv_tp_'+cid)||'null')}catch(e){}}}
+  if(L.cache){S.D.cfg=L.cache.cfg||{};S.D.ch=L.cache.ch||{};S.D.hide=L.cache.hide||{};for(const cid of Object.keys(S.D.ch)){try{{const y=JSON.parse(localStorage.getItem('kid_tv_vid_'+cid)||'null')||{};y.v=y.v||[];y.s=y.s||[];y.p=y.p||[];S.V[cid]=y}S.T[cid]=JSON.parse(localStorage.getItem('kid_tv_tp_'+cid)||'null')}catch(e){}}}
   S.pid=L.pid&&S.D.cfg.prof?.[L.pid]?L.pid:'';S.lang=L.lang||'';
   try{await loadAll()}catch(e){if(!L.cache)return toast('인터넷 연결을 확인해 주세요')}
   S.pid=L.pid&&S.D.cfg.prof?.[L.pid]?L.pid:'';
